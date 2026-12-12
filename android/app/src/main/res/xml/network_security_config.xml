@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Local LAN/Hotspot HTTP is required for offline Hotspot APK distribution and mDNS/LAN peer transport.
+         Public WAN signaling URLs are enforced to HTTPS/WSS in BackendApiClient. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,79 @@
+================================================================================
+PULSESHARE (v2.20.0-AURORA-FINAL) — FULL ARCHITECTURE, AUDIT & FIXES SUMMARY
+================================================================================
+
+1. CORE PRODUCT IDEA & ARCHITECTURE
+--------------------------------------------------------------------------------
+PulseShare is a decentralized, E2EE (X25519 + HKDF-SHA256 + AES-256-GCM + Ed25519)
+messenger, media/screen-sharing, and high-speed file transfer app that works
+seamlessly across every available transport:
+  - Local Wi-Fi LAN & Mobile Hotspot (Direct TCP port 45889)
+  - Internet / Mobile Data WAN (WebRTC Direct P2P + Multi-Broker TLS MQTT + HTTPS)
+  - Offline Bluetooth Classic RFCOMM (Raw Binary Framing + 2-Way BT-to-WAN Bridge)
+  - PC Web & Hotspot Portal (HTTP + SSE live push + Multi-User Web Rooms)
+
+2. ROOT CAUSES AUDITED & FIXED
+--------------------------------------------------------------------------------
+[A] Web File/Message Not Appearing Until Web Sent a Message Back:
+  - Cause: HotspotApkServer's Web UI disabled polling once SSE (/api/v1/events)
+    opened, while PulseRepository did not call attachedHotspotServer.pushSseEvent("chat")
+    when Mobile sent a file, message, or relayed message to a web_* peer.
+  - Fix: PulseRepository now pushes SSE "chat" events immediately on Mobile-to-Web
+    text, file, and relayed messages, plus a 3.5s safety refresh in Web UI JS.
+
+[B] Screen Share Self-Approval Popup on Sharer's Own Phone:
+  - Cause: WebRtcEngine.onIncomingScreenShareInvite did not filter out
+    fromPeerId == myId or active curSession.isScreenSharing / matching callId,
+    and PulseRepository.handleSignalPacket did not drop self-echoed packets.
+  - Fix: Added from == myId drop in handleSignalPacket and self/active-session
+    guards in onIncomingScreenShareInvite.
+
+[C] Audio / Video / Screen Share Calls Stuck on "Connecting media..." or Crashing:
+  - Cause:
+    1) Concurrent setupPeerConnection race between acceptIncomingCall and handleRemoteOffer.
+    2) dataSessions stealing media call rtc_answer / rtc_ice_candidate packets.
+    3) Modified SDP in setLocalDescription causing WebRTC to reject local offers.
+    4) Unchecked JNI observer callbacks and SurfaceViewRenderer lifecycle races.
+  - Fix:
+    1) Serialized call setup/offer/answer with callMutex.withLock.
+    2) Isolated dataSessions strictly to dataOnly == true || callId == "dc".
+    3) Restored untouched standard WebRTC SDP + immediate offer/answer signaling.
+    4) Guarded all PeerConnection.Observer, SdpObserver, and SurfaceViewRenderer
+       calls with runCatching, identity checks, and tag="ps_initialized".
+
+[D] Slow Bluetooth File Transfer (0.1 MB/s) & Video Transfer Stalls:
+  - Cause: BluetoothTransportEngine Base64-encoded 32 KB chunks inside JSON
+    objects per chunk (+33% overhead + GC thrashing), and AUTO mode tried
+    Bluetooth before WebRTC DataChannel.
+  - Fix: Upgraded Bluetooth file transfer to raw 64 KB binary frames (0x01 header)
+    with 128 KB buffered streams (backward-compatible with JSON frames), and
+    ordered AUTO file transfers as LAN TCP -> WebRTC DataChannel -> Bluetooth -> WAN Relay.
+
+[E] WAN <-> LAN <-> Bluetooth Auto-Switching & Stale WAN:
+  - Cause: Connectivity callbacks tore down healthy WAN sockets without probing
+    LAN; Bluetooth didn't cancel discovery or fall back to insecure RFCOMM;
+    stale 180s WAN presence overrode active Bluetooth peers.
+  - Fix: Immediate subnet probing on Wi-Fi available, immediate BT connect on
+    network loss, QUEUED outbox auto-flush on BT/LAN connect, 2-way BT-to-WAN
+    live bridge, and 25s WAN freshness window when connected via Bluetooth.
+
+[F] Cleanup, Chats & Notifications:
+  - Removed permanent "PulseShare Relay Active" foreground notification on startup.
+  - Added multi-select & delete chats on Home + in-chat Delete Chat.
+  - Removed dead observeLatestPerConversation / latestMessagesFlow unused query.
+  - Added global crash diagnostics logger (filesDir/crash_diagnostics.log).
+  - Removed ACCESS_BACKGROUND_LOCATION and trimmed duplicate Settings entries.
+
+3. MODULE CHAIN-LINK FLOW
+--------------------------------------------------------------------------------
+UI Screens (Compose Aurora Plasma)
+  -> PulseViewModel (StateFlows, Permission Gates, Call/Chat/Delete Actions)
+    -> PulseRepository (E2EE, Group E2EE, Outbox Queue, 2-Way Relay, SSE Push)
+      -> HybridConnectionManager (NetworkCallback + 12s Monitor + Auto-Switching)
+        -> LanTransportEngine (TCP 45889, Persistent Socket Pool, 4MB Buffers)
+        -> WebRtcEngine (Calls, Screen Share, DataChannel P2P)
+        -> WanRelaySocketClient (3x MQTT WSS + HTTPS Fallback + Bridge Topics)
+        -> BluetoothTransportEngine (RFCOMM + Raw 64KB Binary Chunks)
+        -> HotspotApkServer (Web Portal + SSE Live Push + Multi-User Rooms)
+      -> Encrypted Room DB + Coil Downsampled Avatar Cache + Crash Logger
+================================================================================

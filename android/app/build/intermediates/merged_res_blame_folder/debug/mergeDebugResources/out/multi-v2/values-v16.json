@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.sharyar.pulseshare.app-mergeDebugResources-83:/values-v16/values-v16.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Sharyar\\.gradle\\caches\\8.9\\transforms\\f71aeac33d1e4a1b4eeee894ff2141f9\\transformed\\appcompat-1.6.1\\res\\values-v16\\values-v16.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "5",
+                        "endColumns": "12",
+                        "endOffsets": "223"
+                    }
+                }
+            ]
+        }
+    ]
+}

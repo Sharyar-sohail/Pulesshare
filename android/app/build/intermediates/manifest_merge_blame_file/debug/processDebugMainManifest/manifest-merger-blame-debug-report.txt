@@ -1,0 +1,671 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.sharyar.pulseshare"
+4    android:versionCode="5"
+5    android:versionName="1.3.1-QUANTUM" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="35" />
+10
+11    <!-- Networking & Discovery -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:6:5-67
+12-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:6:22-64
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:7:5-79
+13-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:7:22-76
+14    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+14-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:8:5-76
+14-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:8:22-73
+15    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+15-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:9:5-76
+15-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:9:22-73
+16    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+16-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:10:5-86
+16-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:10:22-83
+17    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+17-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:11:5-79
+17-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:11:22-76
+18    <uses-permission
+18-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:12:5-14:32
+19        android:name="android.permission.NEARBY_WIFI_DEVICES"
+19-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:12:22-75
+20        android:usesPermissionFlags="neverForLocation" />
+20-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:13:9-55
+21
+22    <!-- Bluetooth Direct Mesh / Offline Channel -->
+23    <uses-permission
+23-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:17:5-95
+24        android:name="android.permission.BLUETOOTH"
+24-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:17:22-65
+25        android:maxSdkVersion="30" />
+25-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:17:66-92
+26    <uses-permission
+26-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:18:5-101
+27        android:name="android.permission.BLUETOOTH_ADMIN"
+27-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:18:22-71
+28        android:maxSdkVersion="30" />
+28-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:18:72-98
+29    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+29-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:19:5-76
+29-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:19:22-73
+30    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+30-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:20:5-78
+30-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:20:22-75
+31    <uses-permission
+31-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:21:5-23:32
+32        android:name="android.permission.BLUETOOTH_SCAN"
+32-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:21:22-70
+33        android:usesPermissionFlags="neverForLocation" />
+33-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:22:9-55
+34
+35    <!-- Media, Camera, Audio & Calls -->
+36    <uses-permission android:name="android.permission.CAMERA" />
+36-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:26:5-65
+36-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:26:22-62
+37    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+37-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:27:5-71
+37-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:27:22-68
+38    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+38-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:28:5-80
+38-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:28:22-77
+39
+40    <!-- Location Sharing -->
+41    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+41-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:31:5-79
+41-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:31:22-76
+42    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+42-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:32:5-81
+42-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:32:22-78
+43    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+43-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:33:5-85
+43-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:33:22-82
+44
+45    <!-- NFC & Notifications & APK Installation -->
+46    <uses-permission android:name="android.permission.NFC" />
+46-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:36:5-62
+46-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:36:22-59
+47    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+47-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:37:5-77
+47-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:37:22-74
+48    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+48-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:38:5-81
+48-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:38:22-78
+49    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+49-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:39:5-78
+49-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:39:22-75
+50    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+50-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:40:5-95
+50-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:40:22-92
+51    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+51-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:41:5-83
+51-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:41:22-80
+52    <uses-permission android:name="android.permission.WAKE_LOCK" />
+52-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:42:5-68
+52-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:42:22-65
+53    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+53-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:43:5-81
+53-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:43:22-78
+54
+55    <!-- Foreground Services (Android 14+ typed) -->
+56    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+56-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:46:5-77
+56-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:46:22-74
+57    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+57-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:47:5-94
+57-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:47:22-91
+58    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+58-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:48:5-87
+58-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:48:22-84
+59    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+59-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:49:5-88
+59-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:49:22-85
+60    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+60-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:50:5-84
+60-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:50:22-81
+61    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+61-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:51:5-94
+61-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:51:22-91
+62    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+62-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:52:5-86
+62-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:52:22-83
+63
+64    <uses-feature
+64-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:54:5-85
+65        android:name="android.hardware.camera"
+65-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:54:19-57
+66        android:required="false" />
+66-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:54:58-82
+67    <uses-feature
+67-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:55:5-82
+68        android:name="android.hardware.nfc"
+68-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:55:19-54
+69        android:required="false" />
+69-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:55:55-79
+70
+71    <permission
+71-->[androidx.core:core:1.15.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\0eb93f09e0442e9cfcbc31ec5d73b362\transformed\core-1.15.0\AndroidManifest.xml:22:5-24:47
+72        android:name="com.sharyar.pulseshare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+72-->[androidx.core:core:1.15.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\0eb93f09e0442e9cfcbc31ec5d73b362\transformed\core-1.15.0\AndroidManifest.xml:23:9-81
+73        android:protectionLevel="signature" />
+73-->[androidx.core:core:1.15.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\0eb93f09e0442e9cfcbc31ec5d73b362\transformed\core-1.15.0\AndroidManifest.xml:24:9-44
+74
+75    <uses-permission android:name="com.sharyar.pulseshare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+75-->[androidx.core:core:1.15.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\0eb93f09e0442e9cfcbc31ec5d73b362\transformed\core-1.15.0\AndroidManifest.xml:26:5-97
+75-->[androidx.core:core:1.15.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\0eb93f09e0442e9cfcbc31ec5d73b362\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
+76
+77    <supports-screens
+77-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:9:5-12:40
+78        android:anyDensity="true"
+78-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:10:9-34
+79        android:largeScreens="true"
+79-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:11:9-36
+80        android:normalScreens="true" />
+80-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:12:9-37
+81
+82    <uses-feature
+82-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:14:5-16:36
+83        android:name="android.hardware.location.network"
+83-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:15:9-57
+84        android:required="false" />
+84-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:16:9-33
+85    <uses-feature
+85-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:17:5-19:36
+86        android:name="android.hardware.location.gps"
+86-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:18:9-53
+87        android:required="false" />
+87-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:19:9-33
+88    <uses-feature
+88-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:20:5-22:36
+89        android:name="android.hardware.telephony"
+89-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:21:9-50
+90        android:required="false" />
+90-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:22:9-33
+91    <uses-feature
+91-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:23:5-25:36
+92        android:name="android.hardware.wifi"
+92-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:24:9-45
+93        android:required="false" />
+93-->[org.osmdroid:osmdroid-android:6.1.20] C:\Users\Sharyar\.gradle\caches\8.9\transforms\2474f5bab72c1b7b9bfe6395233f580a\transformed\osmdroid-android-6.1.20\AndroidManifest.xml:25:9-33
+94
+95    <application
+95-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:57:5-156:19
+96        android:name="com.sharyar.pulseshare.PulseShareApp"
+96-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:58:9-38
+97        android:allowBackup="false"
+97-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:59:9-36
+98        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+98-->[androidx.core:core:1.15.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\0eb93f09e0442e9cfcbc31ec5d73b362\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
+99        android:debuggable="true"
+100        android:extractNativeLibs="false"
+101        android:icon="@mipmap/ic_launcher"
+101-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:60:9-43
+102        android:label="@string/app_name"
+102-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:61:9-41
+103        android:networkSecurityConfig="@xml/network_security_config"
+103-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:62:9-69
+104        android:roundIcon="@mipmap/ic_launcher_round"
+104-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:64:9-54
+105        android:supportsRtl="true"
+105-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:65:9-35
+106        android:theme="@style/Theme.PulseShare"
+106-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:66:9-48
+107        android:usesCleartextTraffic="true" >
+107-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:63:9-44
+108        <activity
+108-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:69:9-95:20
+109            android:name="com.sharyar.pulseshare.MainActivity"
+109-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:70:13-41
+110            android:exported="true"
+110-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:71:13-36
+111            android:launchMode="singleTop"
+111-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:72:13-43
+112            android:showWhenLocked="true"
+112-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:73:13-42
+113            android:turnScreenOn="true"
+113-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:74:13-40
+114            android:windowSoftInputMode="adjustResize" >
+114-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:75:13-55
+115            <intent-filter>
+115-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:76:13-79:29
+116                <action android:name="android.intent.action.MAIN" />
+116-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:77:17-69
+116-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:77:25-66
+117
+118                <category android:name="android.intent.category.LAUNCHER" />
+118-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:78:17-77
+118-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:78:27-74
+119            </intent-filter>
+120
+121            <!-- Secure Pairing Invitation Deep Link -->
+122            <intent-filter>
+122-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:82:13-87:29
+123                <action android:name="android.intent.action.VIEW" />
+123-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:83:17-69
+123-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:83:25-66
+124
+125                <category android:name="android.intent.category.DEFAULT" />
+125-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:84:17-76
+125-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:84:27-73
+126                <category android:name="android.intent.category.BROWSABLE" />
+126-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:85:17-78
+126-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:85:27-75
+127
+128                <data
+128-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:86:17-73
+129                    android:host="pair"
+129-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:86:51-70
+130                    android:scheme="pulseshare" />
+130-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:86:23-50
+131            </intent-filter>
+132
+133            <!-- NFC Pairing NDEF -->
+134            <intent-filter>
+134-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:90:13-94:29
+135                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+135-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:91:17-77
+135-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:91:25-74
+136
+137                <category android:name="android.intent.category.DEFAULT" />
+137-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:84:17-76
+137-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:84:27-73
+138
+139                <data android:mimeType="application/vnd.com.sharyar.pulseshare.pair" />
+139-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:86:17-73
+139-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:93:23-85
+140            </intent-filter>
+141        </activity>
+142
+143        <!-- FileProvider for safe received file opening & APK installation -->
+144        <provider
+145            android:name="androidx.core.content.FileProvider"
+145-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:99:13-62
+146            android:authorities="com.sharyar.pulseshare.fileprovider"
+146-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:100:13-64
+147            android:exported="false"
+147-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:101:13-37
+148            android:grantUriPermissions="true" >
+148-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:102:13-47
+149            <meta-data
+149-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:103:13-105:54
+150                android:name="android.support.FILE_PROVIDER_PATHS"
+150-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:104:17-67
+151                android:resource="@xml/file_paths" />
+151-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:105:17-51
+152        </provider>
+153
+154        <service
+154-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:108:9-112:72
+155            android:name="com.sharyar.pulseshare.service.PulseSyncService"
+155-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:109:13-53
+156            android:exported="false"
+156-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:110:13-37
+157            android:foregroundServiceType="connectedDevice|dataSync"
+157-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:112:13-69
+158            android:stopWithTask="false" />
+158-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:111:13-41
+159
+160        <receiver
+160-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:114:9-116:40
+161            android:name="com.sharyar.pulseshare.service.PulseSyncRestartReceiver"
+161-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:115:13-61
+162            android:exported="false" />
+162-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:116:13-37
+163        <receiver
+163-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:118:9-120:40
+164            android:name="com.sharyar.pulseshare.service.NotificationActionReceiver"
+164-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:119:13-63
+165            android:exported="false" />
+165-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:120:13-37
+166
+167        <service
+167-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:122:9-125:106
+168            android:name="com.sharyar.pulseshare.service.CallForegroundService"
+168-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:123:13-58
+169            android:exported="false"
+169-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:124:13-37
+170            android:foregroundServiceType="microphone|camera|mediaProjection|connectedDevice|dataSync" />
+170-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:125:13-103
+171        <service
+171-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:127:9-130:72
+172            android:name="com.sharyar.pulseshare.service.LocationSharingService"
+172-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:128:13-59
+173            android:exported="false"
+173-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:129:13-37
+174            android:foregroundServiceType="location|connectedDevice" />
+174-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:130:13-69
+175        <service
+175-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:132:9-135:63
+176            android:name="com.sharyar.pulseshare.service.HotspotShareService"
+176-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:133:13-56
+177            android:exported="false"
+177-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:134:13-37
+178            android:foregroundServiceType="connectedDevice" />
+178-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:135:13-60
+179        <service
+179-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:137:9-140:72
+180            android:name="com.sharyar.pulseshare.service.TransferForegroundService"
+180-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:138:13-62
+181            android:exported="false"
+181-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:139:13-37
+182            android:foregroundServiceType="dataSync|connectedDevice" />
+182-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:140:13-69
+183        <service
+183-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:142:9-144:40
+184            android:name="com.sharyar.pulseshare.service.ChatHeadOverlayService"
+184-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:143:13-59
+185            android:exported="false" />
+185-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:144:13-37
+186
+187        <receiver
+187-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:146:9-154:20
+188            android:name="com.sharyar.pulseshare.service.BootReceiver"
+188-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:147:13-49
+189            android:exported="true"
+189-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:149:13-36
+190            android:permission="android.permission.RECEIVE_BOOT_COMPLETED" >
+190-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:148:13-75
+191            <intent-filter>
+191-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:150:13-153:29
+192                <action android:name="android.intent.action.BOOT_COMPLETED" />
+192-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:151:17-79
+192-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:151:25-76
+193                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+193-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:152:17-84
+193-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:152:25-81
+194            </intent-filter>
+195        </receiver>
+196
+197        <service
+197-->[androidx.camera:camera-camera2:1.4.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e6a25cd5aee369262d6a5d41f1fee931\transformed\camera-camera2-1.4.0\AndroidManifest.xml:24:9-33:19
+198            android:name="androidx.camera.core.impl.MetadataHolderService"
+198-->[androidx.camera:camera-camera2:1.4.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e6a25cd5aee369262d6a5d41f1fee931\transformed\camera-camera2-1.4.0\AndroidManifest.xml:25:13-75
+199            android:enabled="false"
+199-->[androidx.camera:camera-camera2:1.4.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e6a25cd5aee369262d6a5d41f1fee931\transformed\camera-camera2-1.4.0\AndroidManifest.xml:26:13-36
+200            android:exported="false" >
+200-->[androidx.camera:camera-camera2:1.4.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e6a25cd5aee369262d6a5d41f1fee931\transformed\camera-camera2-1.4.0\AndroidManifest.xml:27:13-37
+201            <meta-data
+201-->[androidx.camera:camera-camera2:1.4.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e6a25cd5aee369262d6a5d41f1fee931\transformed\camera-camera2-1.4.0\AndroidManifest.xml:30:13-32:89
+202                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+202-->[androidx.camera:camera-camera2:1.4.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e6a25cd5aee369262d6a5d41f1fee931\transformed\camera-camera2-1.4.0\AndroidManifest.xml:31:17-103
+203                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+203-->[androidx.camera:camera-camera2:1.4.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e6a25cd5aee369262d6a5d41f1fee931\transformed\camera-camera2-1.4.0\AndroidManifest.xml:32:17-86
+204        </service>
+205
+206        <provider
+206-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:29:9-37:20
+207            android:name="androidx.startup.InitializationProvider"
+207-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:30:13-67
+208            android:authorities="com.sharyar.pulseshare.androidx-startup"
+208-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:31:13-68
+209            android:exported="false" >
+209-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:32:13-37
+210            <meta-data
+210-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:34:13-36:52
+211                android:name="androidx.work.WorkManagerInitializer"
+211-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:35:17-68
+212                android:value="androidx.startup" />
+212-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:36:17-49
+213            <meta-data
+213-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e62280201a39acad305e8407f4a34fb3\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+214                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+214-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e62280201a39acad305e8407f4a34fb3\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+215                android:value="androidx.startup" />
+215-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e62280201a39acad305e8407f4a34fb3\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+216            <meta-data
+216-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sharyar\.gradle\caches\8.9\transforms\59233b86875840fe4345c88897938267\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+217                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+217-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sharyar\.gradle\caches\8.9\transforms\59233b86875840fe4345c88897938267\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+218                android:value="androidx.startup" />
+218-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Sharyar\.gradle\caches\8.9\transforms\59233b86875840fe4345c88897938267\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+219            <meta-data
+219-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+220                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+220-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+221                android:value="androidx.startup" />
+221-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+222        </provider>
+223
+224        <service
+224-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:39:9-45:35
+225            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+225-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:40:13-88
+226            android:directBootAware="false"
+226-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:41:13-44
+227            android:enabled="@bool/enable_system_alarm_service_default"
+227-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:42:13-72
+228            android:exported="false" />
+228-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:43:13-37
+229        <service
+229-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:46:9-52:35
+230            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+230-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:47:13-84
+231            android:directBootAware="false"
+231-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:48:13-44
+232            android:enabled="@bool/enable_system_job_service_default"
+232-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:49:13-70
+233            android:exported="true"
+233-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:50:13-36
+234            android:permission="android.permission.BIND_JOB_SERVICE" />
+234-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:51:13-69
+235        <service
+235-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:53:9-59:35
+236            android:name="androidx.work.impl.foreground.SystemForegroundService"
+236-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:54:13-81
+237            android:directBootAware="false"
+237-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:55:13-44
+238            android:enabled="@bool/enable_system_foreground_service_default"
+238-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:56:13-77
+239            android:exported="false" />
+239-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:57:13-37
+240
+241        <receiver
+241-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:61:9-66:35
+242            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+242-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:62:13-88
+243            android:directBootAware="false"
+243-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:63:13-44
+244            android:enabled="true"
+244-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:64:13-35
+245            android:exported="false" />
+245-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:65:13-37
+246        <receiver
+246-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:67:9-77:20
+247            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+247-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:68:13-106
+248            android:directBootAware="false"
+248-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:69:13-44
+249            android:enabled="false"
+249-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:70:13-36
+250            android:exported="false" >
+250-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:71:13-37
+251            <intent-filter>
+251-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:73:13-76:29
+252                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+252-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:17-87
+252-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:25-84
+253                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+253-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:17-90
+253-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:25-87
+254            </intent-filter>
+255        </receiver>
+256        <receiver
+256-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:78:9-88:20
+257            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+257-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:79:13-104
+258            android:directBootAware="false"
+258-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:80:13-44
+259            android:enabled="false"
+259-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:81:13-36
+260            android:exported="false" >
+260-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:82:13-37
+261            <intent-filter>
+261-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:84:13-87:29
+262                <action android:name="android.intent.action.BATTERY_OKAY" />
+262-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:17-77
+262-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:25-74
+263                <action android:name="android.intent.action.BATTERY_LOW" />
+263-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:17-76
+263-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:25-73
+264            </intent-filter>
+265        </receiver>
+266        <receiver
+266-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:89:9-99:20
+267            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+267-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:90:13-104
+268            android:directBootAware="false"
+268-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:91:13-44
+269            android:enabled="false"
+269-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:92:13-36
+270            android:exported="false" >
+270-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:93:13-37
+271            <intent-filter>
+271-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:95:13-98:29
+272                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+272-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:17-83
+272-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:25-80
+273                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+273-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:17-82
+273-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:25-79
+274            </intent-filter>
+275        </receiver>
+276        <receiver
+276-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:100:9-109:20
+277            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+277-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:101:13-103
+278            android:directBootAware="false"
+278-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:102:13-44
+279            android:enabled="false"
+279-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:103:13-36
+280            android:exported="false" >
+280-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:104:13-37
+281            <intent-filter>
+281-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:106:13-108:29
+282                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+282-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:17-79
+282-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:25-76
+283            </intent-filter>
+284        </receiver>
+285        <receiver
+285-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:110:9-121:20
+286            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+286-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:111:13-88
+287            android:directBootAware="false"
+287-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:112:13-44
+288            android:enabled="false"
+288-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:113:13-36
+289            android:exported="false" >
+289-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:114:13-37
+290            <intent-filter>
+290-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:116:13-120:29
+291                <action android:name="android.intent.action.BOOT_COMPLETED" />
+291-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:151:17-79
+291-->D:\sharyar\sharyar share\android\app\src\main\AndroidManifest.xml:151:25-76
+292                <action android:name="android.intent.action.TIME_SET" />
+292-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:118:17-73
+292-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:118:25-70
+293                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+293-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:119:17-81
+293-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:119:25-78
+294            </intent-filter>
+295        </receiver>
+296        <receiver
+296-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:122:9-131:20
+297            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+297-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:123:13-99
+298            android:directBootAware="false"
+298-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:124:13-44
+299            android:enabled="@bool/enable_system_alarm_service_default"
+299-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:125:13-72
+300            android:exported="false" >
+300-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:126:13-37
+301            <intent-filter>
+301-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:128:13-130:29
+302                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+302-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:17-98
+302-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:25-95
+303            </intent-filter>
+304        </receiver>
+305        <receiver
+305-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:132:9-142:20
+306            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+306-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:133:13-78
+307            android:directBootAware="false"
+307-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:134:13-44
+308            android:enabled="true"
+308-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:135:13-35
+309            android:exported="true"
+309-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:136:13-36
+310            android:permission="android.permission.DUMP" >
+310-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:137:13-57
+311            <intent-filter>
+311-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:139:13-141:29
+312                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+312-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:17-88
+312-->[androidx.work:work-runtime:2.10.0] C:\Users\Sharyar\.gradle\caches\8.9\transforms\035ec4656928aee742f0fd59b777ae1f\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:25-85
+313            </intent-filter>
+314        </receiver>
+315
+316        <activity
+316-->[androidx.compose.ui:ui-test-manifest:1.7.5] C:\Users\Sharyar\.gradle\caches\8.9\transforms\aad2328950f607173f18669332bb02f9\transformed\ui-test-manifest-1.7.5\AndroidManifest.xml:23:9-25:39
+317            android:name="androidx.activity.ComponentActivity"
+317-->[androidx.compose.ui:ui-test-manifest:1.7.5] C:\Users\Sharyar\.gradle\caches\8.9\transforms\aad2328950f607173f18669332bb02f9\transformed\ui-test-manifest-1.7.5\AndroidManifest.xml:24:13-63
+318            android:exported="true" />
+318-->[androidx.compose.ui:ui-test-manifest:1.7.5] C:\Users\Sharyar\.gradle\caches\8.9\transforms\aad2328950f607173f18669332bb02f9\transformed\ui-test-manifest-1.7.5\AndroidManifest.xml:25:13-36
+319        <activity
+319-->[androidx.compose.ui:ui-tooling-android:1.7.5] C:\Users\Sharyar\.gradle\caches\8.9\transforms\94f69f0959438c34167adbb8f7f2674f\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+320            android:name="androidx.compose.ui.tooling.PreviewActivity"
+320-->[androidx.compose.ui:ui-tooling-android:1.7.5] C:\Users\Sharyar\.gradle\caches\8.9\transforms\94f69f0959438c34167adbb8f7f2674f\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+321            android:exported="true" />
+321-->[androidx.compose.ui:ui-tooling-android:1.7.5] C:\Users\Sharyar\.gradle\caches\8.9\transforms\94f69f0959438c34167adbb8f7f2674f\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+322
+323        <service
+323-->[androidx.room:room-runtime:2.6.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\ea2fec9b8aa61031a63581a10bd2d192\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+324            android:name="androidx.room.MultiInstanceInvalidationService"
+324-->[androidx.room:room-runtime:2.6.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\ea2fec9b8aa61031a63581a10bd2d192\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+325            android:directBootAware="true"
+325-->[androidx.room:room-runtime:2.6.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\ea2fec9b8aa61031a63581a10bd2d192\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+326            android:exported="false" />
+326-->[androidx.room:room-runtime:2.6.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\ea2fec9b8aa61031a63581a10bd2d192\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+327
+328        <receiver
+328-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+329            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+329-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+330            android:directBootAware="false"
+330-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+331            android:enabled="true"
+331-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+332            android:exported="true"
+332-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+333            android:permission="android.permission.DUMP" >
+333-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+334            <intent-filter>
+334-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+335                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+335-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+335-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+336            </intent-filter>
+337            <intent-filter>
+337-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+338                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+338-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+338-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+339            </intent-filter>
+340            <intent-filter>
+340-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+341                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+341-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+341-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+342            </intent-filter>
+343            <intent-filter>
+343-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+344                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+344-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+344-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Sharyar\.gradle\caches\8.9\transforms\e31aadb864020aa69fdb0d95910fd588\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+345            </intent-filter>
+346        </receiver>
+347    </application>
+348
+349</manifest>

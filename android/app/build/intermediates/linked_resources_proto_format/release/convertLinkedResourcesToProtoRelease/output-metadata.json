@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "artifactType": {
+    "type": "LINKED_RESOURCES_PROTO_FORMAT",
+    "kind": "Directory"
+  },
+  "applicationId": "com.sharyar.pulseshare",
+  "variantName": "release",
+  "elements": [
+    {
+      "type": "SINGLE",
+      "filters": [],
+      "attributes": [],
+      "versionCode": 43,
+      "versionName": "2.21.0-AURORA-FINAL",
+      "outputFile": "linked-resources-proto-format-release.ap_"
+    }
+  ],
+  "elementType": "File"
+}

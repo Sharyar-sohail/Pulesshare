@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.sharyar.pulseshare.app-mergeReleaseResources-82:/values-hdpi-v4/values-hdpi-v4.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Sharyar\\.gradle\\caches\\8.9\\transforms\\e774feab92ffe0acb7bf3521b03a3374\\transformed\\appcompat-1.6.1\\res\\values-hdpi-v4\\values-hdpi-v4.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "13",
+                        "endOffsets": "327"
+                    }
+                }
+            ]
+        }
+    ]
+}

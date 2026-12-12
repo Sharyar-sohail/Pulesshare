@@ -1,0 +1,22 @@
+[
+    {
+        "merged": "com.sharyar.pulseshare.app-debug-85:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.sharyar.pulseshare.app-main-87:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.sharyar.pulseshare.app-debug-85:/xml_file_paths.xml.flat",
+        "source": "com.sharyar.pulseshare.app-main-87:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.sharyar.pulseshare.app-debug-85:/xml_network_security_config.xml.flat",
+        "source": "com.sharyar.pulseshare.app-main-87:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "com.sharyar.pulseshare.app-debug-85:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.sharyar.pulseshare.app-main-87:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.sharyar.pulseshare.app-debug-85:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.sharyar.pulseshare.app-main-87:/drawable/ic_launcher_foreground.xml"
+    }
+]

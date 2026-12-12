@@ -1,0 +1,7 @@
+#Fri Dec 11 15:29:32 PKT 2026
+base.1=D\:\\sharyar\\sharyar share\\android\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes2.dex
+path.1=classes2.dex
+base.0=D\:\\sharyar\\sharyar share\\android\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes.dex
+renamed.1=classes2.dex
+renamed.0=classes.dex
+path.0=classes.dex

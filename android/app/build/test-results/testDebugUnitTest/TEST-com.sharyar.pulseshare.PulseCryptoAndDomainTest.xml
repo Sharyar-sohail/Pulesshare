@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sharyar.pulseshare.PulseCryptoAndDomainTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-24T12:01:55" hostname="DESKTOP-RS9M43V" time="0.133">
+  <properties/>
+  <testcase name="x25519PlusAesGcmRoundTripMatchesBothPeers" classname="com.sharyar.pulseshare.PulseCryptoAndDomainTest" time="0.068"/>
+  <testcase name="ed25519SignAndVerifyWorks" classname="com.sharyar.pulseshare.PulseCryptoAndDomainTest" time="0.014"/>
+  <testcase name="peerIdDerivationIsDeterministicAndPrefixed" classname="com.sharyar.pulseshare.PulseCryptoAndDomainTest" time="0.039"/>
+  <testcase name="connectionRoutePriorityPrefersHotspotAndLanOverWanAndRelay" classname="com.sharyar.pulseshare.PulseCryptoAndDomainTest" time="0.01"/>
+  <testcase name="defaultSignalingUrlNeverUsesEmulatorAlias" classname="com.sharyar.pulseshare.PulseCryptoAndDomainTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

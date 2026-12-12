@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.sharyar.pulseshare.PulseShareVerificationTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-11T10:26:24" hostname="DESKTOP-RS9M43V" time="0.277">
+  <properties/>
+  <testcase name="perMemberGroupE2eeKeyWrappingRoundTripWorksForMultipleMembers" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.03"/>
+  <testcase name="networkSwitchingAndMessageEnvelopeDeliveryBenchmark" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.131"/>
+  <testcase name="multiUserCallStateAndIceCandidateResilienceTest" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.001"/>
+  <testcase name="appLockPinValidationAcceptsOnlyFourDigits" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.0"/>
+  <testcase name="wanRelayAndTunnelExponentialBackoffTimingsMatchSchedule" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.0"/>
+  <testcase name="streamingZipAesCtrBackupRoundTripWorksWithoutOom" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.013"/>
+  <testcase name="hundredIterationStressAndResilienceTest" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.077"/>
+  <testcase name="appLockSettingsAndSessionBypassSafetyPreventsLockoutOrCrash" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.009"/>
+  <testcase name="pauseAndCancelTrackingSetsAreThreadSafeUnderConcurrentUpdates" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.01"/>
+  <testcase name="fileTransferStatusTransitionsAndTrackingSetsWorkCorrectly" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.002"/>
+  <testcase name="wanRelayCodeTopicHashingIsDeterministicAndTrimmed" classname="com.sharyar.pulseshare.PulseShareVerificationTest" time="0.001"/>
+  <system-out><![CDATA[BENCHMARK_RESULT: iterations=100 total_ms=106.781 avg_per_msg_ms=1.068 last_route=BLUETOOTH
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
