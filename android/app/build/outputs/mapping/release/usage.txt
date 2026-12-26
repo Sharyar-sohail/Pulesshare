@@ -59762,7 +59762,7 @@ com.sharyar.pulseshare.network.BluetoothTransportEngine:
     private static final java.lang.String SERVICE_NAME
     private static final java.lang.String TAG
     public static synthetic java.lang.Object sendFileOverBluetooth-eH_QyT8$default(com.sharyar.pulseshare.network.BluetoothTransportEngine,java.lang.String,java.lang.String,java.io.File,java.lang.String,java.lang.String,kotlin.jvm.functions.Function0,kotlin.jvm.functions.Function3,kotlin.coroutines.Continuation,int,java.lang.Object)
-    private static final boolean sendFileOverBluetooth_eH_QyT8$lambda$7()
+    private static final boolean sendFileOverBluetooth_eH_QyT8$lambda$8()
     public final void stop()
     public final void triggerProbeNow()
 com.sharyar.pulseshare.network.BtPeerInfo:
@@ -82319,6 +82319,7 @@ androidx.compose.ui.graphics.AndroidImageBitmap:
     public final void prepareToDraw()
 androidx.compose.ui.graphics.AndroidImageBitmap_androidKt:
     public static final android.graphics.Bitmap asAndroidBitmap(androidx.compose.ui.graphics.AndroidImageBitmap)
+    public static final androidx.compose.ui.graphics.AndroidImageBitmap asImageBitmap(android.graphics.Bitmap)
 androidx.compose.ui.graphics.AndroidPaint:
     public androidx.compose.ui.graphics.AndroidPathEffect pathEffect
     public static android.graphics.Paint asFrameworkPaint()
@@ -104594,6 +104595,7 @@ com.sharyar.pulseshare.network.LanTransportEngine:
     public static java.lang.Object probePeerLatencyMs()
     public static void processUdpBeacon()
     public static void pruneStalePeers()
+    public static synthetic boolean sendFrameToHost$default(com.sharyar.pulseshare.network.LanTransportEngine,java.lang.String,int,org.json.JSONObject)
     public static void sendUdpBroadcastBeacon()
     public static void setActivePairingCode()
     public final void setTransferPaused(java.lang.String,boolean)
@@ -104847,6 +104849,7 @@ com.sharyar.pulseshare.ui.PulseViewModel:
     public static kotlinx.coroutines.flow.StateFlow getBackupHistory()
     public static kotlinx.coroutines.flow.StateFlow getBackupProgress()
     public final kotlinx.coroutines.flow.ReadonlyStateFlow getContacts()
+    public final com.sharyar.pulseshare.AppContainer getContainer()
     public final kotlinx.coroutines.flow.StateFlowImpl getHotspotState()
     public static com.sharyar.pulseshare.crypto.IdentityKeyPair getIdentity()
     public static kotlinx.coroutines.flow.SharedFlow getIncomingMessagePopup()
@@ -105062,28 +105065,28 @@ com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$$InternalSyntheticLambd
 com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$2$1:
     public int label
     public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$10$$InternalSyntheticLambda$7$dbd75d65c2d0226e0a46e057af475bb0d8c6646bb6edaa970259f68ffc5e91cd$4:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$11$$InternalSyntheticLambda$7$7fc8a1288a21edd24672f98ce9189973cb3a380b522b3206fae0ac2792a32c40$4:
     public final synthetic androidx.compose.foundation.layout.RowScopeInstance f$2
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$10$$InternalSyntheticLambda$7$dbd75d65c2d0226e0a46e057af475bb0d8c6646bb6edaa970259f68ffc5e91cd$5:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$11$$InternalSyntheticLambda$7$7fc8a1288a21edd24672f98ce9189973cb3a380b522b3206fae0ac2792a32c40$5:
     public final synthetic androidx.compose.foundation.layout.RowScopeInstance f$1
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$10$1$2:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$11$1$2:
     public final void invoke(androidx.compose.runtime.Composer,int)
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$10$1$4:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$11$1$4:
     public final void invoke(androidx.compose.runtime.Composer,int)
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$10$1$6:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$11$1$6:
     public final void invoke(androidx.compose.runtime.Composer,int)
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$10$1$9:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$11$1$9:
     public final void invoke(androidx.compose.runtime.Composer,int)
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$10:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$11:
     public final void invoke(androidx.compose.runtime.Composer,int)
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$7$$InternalSyntheticLambda$7$59fbc6a4bff648fe2cee9718d7b7507fca55cfca058e40887c86db70e8019b0a$1:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$8$$InternalSyntheticLambda$7$b6d2c70fa1b9ead460825adc49673ea6bcee80ac75d2e176b5ab385ddab9e85e$1:
     public final synthetic androidx.compose.foundation.layout.BoxScopeInstance f$0
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$7$$InternalSyntheticLambda$7$59fbc6a4bff648fe2cee9718d7b7507fca55cfca058e40887c86db70e8019b0a$2:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$8$$InternalSyntheticLambda$7$b6d2c70fa1b9ead460825adc49673ea6bcee80ac75d2e176b5ab385ddab9e85e$2:
     public final synthetic androidx.compose.foundation.layout.BoxScopeInstance f$0
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$7:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$8:
     public final synthetic androidx.compose.foundation.layout.BoxScopeInstance $this_Box
     public final void invoke(androidx.compose.runtime.Composer,int)
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$8$2$1:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$3$9$2$1:
     public final void invoke(androidx.compose.runtime.Composer,int)
 com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$5$1:
     public final void invoke(androidx.compose.runtime.Composer,int)
@@ -105097,13 +105100,13 @@ com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$5$2$3$1$2$1
     public final void invoke(androidx.compose.runtime.Composer,int)
 com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$5$2$3$1$2$1:
     public final void invoke$13()
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$57$lambda$56$lambda$55$lambda$54$$inlined$items$default$1
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$57$lambda$56$lambda$55$lambda$54$$inlined$items$default$2:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$59$lambda$58$lambda$57$lambda$56$$inlined$items$default$1
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$59$lambda$58$lambda$57$lambda$56$$inlined$items$default$2:
     public final java.lang.Object invoke$15()
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$57$lambda$56$lambda$55$lambda$54$$inlined$items$default$3:
-    public final synthetic com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$57$lambda$56$lambda$55$lambda$54$$inlined$items$default$1 $contentType
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$59$lambda$58$lambda$57$lambda$56$$inlined$items$default$3:
+    public final synthetic com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$59$lambda$58$lambda$57$lambda$56$$inlined$items$default$1 $contentType
     public final java.lang.Object invoke$15()
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$57$lambda$56$lambda$55$lambda$54$$inlined$items$default$4:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$CallsScreen$lambda$59$lambda$58$lambda$57$lambda$56$$inlined$items$default$4:
     public final void invoke$21()
 com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$LiveLocationScreen$1$2$$InternalSyntheticLambda$6$a4e2055b35f7a69e0e82905c1f1742f5330f34fe7953e4eca6e08c97fc4fdd41$0:
     public final synthetic androidx.compose.foundation.layout.ColumnScopeInstance f$0
@@ -105133,7 +105136,7 @@ com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$LiveLocationScreen$1$5$
     public final void invoke(androidx.compose.runtime.Composer,int)
 com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$LiveLocationScreen$1$5$1:
     public final void invoke$13()
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$LiveLocationScreen$lambda$95$lambda$93$lambda$92$$inlined$onDispose$1:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$LiveLocationScreen$lambda$97$lambda$95$lambda$94$$inlined$onDispose$1:
     public final synthetic androidx.compose.runtime.DisposableEffectScope $this_DisposableEffect$inlined
 com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$ScreenShareScreen$1$1:
     public final void invoke$13()
@@ -105154,14 +105157,15 @@ com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$TempVideoScreen$1$2$3:
     public final void invoke$13()
 com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$TempVideoScreen$1$3$1:
     public final void invoke$13()
-com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$TempVideoScreen$lambda$134$lambda$132$lambda$131$lambda$130$$inlined$onDispose$1:
+com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$TempVideoScreen$lambda$136$lambda$134$lambda$133$lambda$132$$inlined$onDispose$1:
     public final synthetic androidx.compose.runtime.DisposableEffectScope $this_DisposableEffect$inlined
 com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt$WhenMappings
 com.sharyar.pulseshare.ui.screens.CallsAndMediaScreensKt:
     public static synthetic kotlin.Unit $r8$lambda$HwX7EfOZeNcYskhINR2wBsTna5Q()
     public static final kotlin.Unit CallsScreen$lambda$1$lambda$0()
-    public static final boolean LiveLocationScreen$lambda$77(androidx.compose.runtime.MutableState)
-    public static final void access$TempVideoScreen$lambda$111(androidx.compose.runtime.MutableIntState,int)
+    public static final android.graphics.Bitmap CallsScreen$lambda$3(androidx.compose.runtime.MutableState)
+    public static final boolean LiveLocationScreen$lambda$79(androidx.compose.runtime.MutableState)
+    public static final void access$TempVideoScreen$lambda$113(androidx.compose.runtime.MutableIntState,int)
 com.sharyar.pulseshare.ui.screens.ChatAndGroupsScreensKt$$InternalSyntheticLambda$9$a945654f9a905e243fcd722018799bb31664a4b8d4e784139ad4a7743c7f5f35$0
 com.sharyar.pulseshare.ui.screens.ChatAndGroupsScreensKt$$InternalSyntheticLambda$9$a945654f9a905e243fcd722018799bb31664a4b8d4e784139ad4a7743c7f5f35$1
 com.sharyar.pulseshare.ui.screens.ChatAndGroupsScreensKt$$InternalSyntheticLambda$9$a945654f9a905e243fcd722018799bb31664a4b8d4e784139ad4a7743c7f5f35$2
@@ -106848,6 +106852,9 @@ com.sharyar.pulseshare.webrtc.WebRtcEngine$acceptIncomingCall$2$5:
     public final java.lang.Object invoke$2()
 com.sharyar.pulseshare.webrtc.WebRtcEngine$attachDataChannel$1$onStateChange$1:
     public final java.lang.Object invoke$2()
+com.sharyar.pulseshare.webrtc.WebRtcEngine$attachHotspotVideoSink$sink$1$1:
+    public int label
+    public final java.lang.Object invoke$2()
 com.sharyar.pulseshare.webrtc.WebRtcEngine$attachSessionDataChannel$1$onStateChange$1:
     public final java.lang.Object invoke$2()
 com.sharyar.pulseshare.webrtc.WebRtcEngine$cleanupCall$3:
@@ -106869,34 +106876,29 @@ com.sharyar.pulseshare.webrtc.WebRtcEngine$onRemoteCallAccepted$1:
     public final java.lang.Object invoke$2()
 com.sharyar.pulseshare.webrtc.WebRtcEngine$preWarmForCall$1:
     public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.webrtc.WebRtcEngine$sendHybridSignal$1$1$1:
-    public int label
+com.sharyar.pulseshare.webrtc.WebRtcEngine$scheduleHotspotMediaFallback$1$hasDirectEndpoint$1$1:
     public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.webrtc.WebRtcEngine$sendHybridSignal$1$1$2:
-    public int label
-    public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.webrtc.WebRtcEngine$sendHybridSignal$1$1$3:
-    public int label
+com.sharyar.pulseshare.webrtc.WebRtcEngine$scheduleHotspotMediaFallback$1:
     public final java.lang.Object invoke$2()
 com.sharyar.pulseshare.webrtc.WebRtcEngine$sendHybridSignal$1$1$eps$1:
     public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.webrtc.WebRtcEngine$setupPeerConnection$1:
-    public int I$1
+com.sharyar.pulseshare.webrtc.WebRtcEngine$sendLanDirectFrame$knownEndpoints$1$1:
+    public final java.lang.Object invoke$2()
 com.sharyar.pulseshare.webrtc.WebRtcEngine$setupPeerConnection$iceConfigs$1:
     public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.webrtc.WebRtcEngine$setupPeerConnection$pc$1$onIceConnectionChange$1$1:
+com.sharyar.pulseshare.webrtc.WebRtcEngine$setupPeerConnection$pc$1$1$onIceConnectionChange$1$1:
     public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.webrtc.WebRtcEngine$setupPeerConnection$pc$1$onIceConnectionChange$1$2:
+com.sharyar.pulseshare.webrtc.WebRtcEngine$setupPeerConnection$pc$1$1$onIceConnectionChange$1$2:
     public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.webrtc.WebRtcEngine$setupPeerConnection$pc$1$onIceConnectionChange$1$3:
-    public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.webrtc.WebRtcEngine$setupPeerConnection$pc$1$onIceConnectionChange$1$4:
+com.sharyar.pulseshare.webrtc.WebRtcEngine$setupPeerConnection$pc$1$1$onIceConnectionChange$1$3:
     public final java.lang.Object invoke$2()
 com.sharyar.pulseshare.webrtc.WebRtcEngine$startCallTimers$1:
     public final java.lang.Object invoke$2()
-com.sharyar.pulseshare.webrtc.WebRtcEngine$startCallTimers$2$$InternalSyntheticLambda$5$e80e9d48982cfd4d0a236eee2b588c9dd864f649d330b584936b6765e4a3d861$0:
+com.sharyar.pulseshare.webrtc.WebRtcEngine$startCallTimers$2$$InternalSyntheticLambda$4$e80e9d48982cfd4d0a236eee2b588c9dd864f649d330b584936b6765e4a3d861$0:
     public final synthetic kotlinx.coroutines.CoroutineScope f$0
 com.sharyar.pulseshare.webrtc.WebRtcEngine$startCallTimers$2:
+    public final java.lang.Object invoke$2()
+com.sharyar.pulseshare.webrtc.WebRtcEngine$startHotspotDirectMediaBridge$2:
     public final java.lang.Object invoke$2()
 com.sharyar.pulseshare.webrtc.WebRtcEngine$startOutgoingCall$2$1$4:
     public final java.lang.Object invoke$2()
@@ -106926,9 +106928,10 @@ com.sharyar.pulseshare.webrtc.WebRtcEngine:
     public static void handleRemoteTrack()
     public static void preWarmForCall()
     public static void restartIceIfInCall()
+    public static boolean sendLanDirectFrame()
     public static synthetic java.lang.Object setupPeerConnection$default(com.sharyar.pulseshare.webrtc.WebRtcEngine,java.lang.String,com.sharyar.pulseshare.domain.model.CallType,android.content.Intent,kotlin.coroutines.jvm.internal.ContinuationImpl)
-    public static void startCallTimers()
     public static java.lang.Object startOutgoingCall()
+    public static void stopHotspotDirectMediaBridge()
     public static void switchCamera()
     public static void switchToScreenShareDuringCall()
     public static boolean toggleCamera()
@@ -107922,12 +107925,7 @@ kotlinx.coroutines.TimeoutKt$withTimeoutOrNull$1:
     public kotlin.jvm.functions.Function2 L$0
 kotlinx.coroutines.Unconfined:
     public static final kotlinx.coroutines.Unconfined INSTANCE
-    static void <clinit>()
-    public final void dispatch(kotlin.coroutines.CoroutineContext,java.lang.Runnable)
     public final kotlinx.coroutines.CoroutineDispatcher limitedParallelism(int,java.lang.String)
-    public final java.lang.String toString()
-kotlinx.coroutines.YieldContext:
-    public boolean dispatcherWasUnconfined
 kotlinx.coroutines.android.AndroidExceptionPreHandler:
     public static java.lang.reflect.Method preHandler()
 kotlinx.coroutines.android.HandlerContext:

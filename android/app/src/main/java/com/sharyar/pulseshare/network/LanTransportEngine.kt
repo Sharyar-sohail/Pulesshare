@@ -80,7 +80,11 @@ class LanTransportEngine(
     private val crypto: CryptoManager,
     private val profileProvider: () -> Triple<String, String, String>
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            Log.e(TAG, "LAN async error: ${t.message}", t)
+        }
+    )
     private var serverSocket: ServerSocket? = null
     private var udpSocket: DatagramSocket? = null
     private var multicastLock: WifiManager.MulticastLock? = null
@@ -698,7 +702,13 @@ class LanTransportEngine(
         }.getOrNull()
     }
 
-    fun sendFrameToHost(host: String, port: Int, payloadJson: JSONObject): Boolean {
+    fun sendFrameToHost(
+        host: String,
+        port: Int,
+        payloadJson: JSONObject,
+        connectTimeoutMs: Int = 3000,
+        maxAttempts: Int = 2
+    ): Boolean {
         return runCatching {
             val id = crypto.getOrCreateIdentity()
             val payloadStr = payloadJson.toString()
@@ -713,13 +723,13 @@ class LanTransportEngine(
             }.toString().toByteArray(Charsets.UTF_8)
 
             val key = "$host:$port"
-            for (attempt in 1..2) {
+            for (attempt in 1..maxAttempts.coerceAtLeast(1)) {
                 var conn = persistentSockets[key]
                 if (conn == null || conn.sock.isClosed) {
                     val sock = Socket().apply {
                         tcpNoDelay = true
                         keepAlive = true
-                        connect(InetSocketAddress(host, port), 3000)
+                        connect(InetSocketAddress(host, port), connectTimeoutMs)
                         soTimeout = 5000
                     }
                     conn = PersistentFrameSocket(
@@ -1018,9 +1028,11 @@ class LanTransportEngine(
     private fun isKnownHotspotIp(ip: String): Boolean =
         ip.startsWith("192.168.43.") ||
             ip.startsWith("192.168.49.") ||
+            ip.startsWith("192.168.137.") ||
             ip.startsWith("172.20.10.") ||
             ip.startsWith("192.168.44.") ||
-            ip.startsWith("192.168.50.")
+            ip.startsWith("192.168.50.") ||
+            ip.startsWith("10.42.")
 
     companion object {
         private const val TAG = "LanTransportEngine"

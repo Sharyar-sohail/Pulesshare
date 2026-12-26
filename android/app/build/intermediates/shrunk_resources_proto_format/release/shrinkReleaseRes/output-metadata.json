@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 43,
-      "versionName": "2.21.0-AURORA-FINAL",
+      "versionCode": 46,
+      "versionName": "2.24.0-AURORA-FINAL",
       "outputFile": "shrunk-resources-proto-format-release.ap_"
     }
   ],

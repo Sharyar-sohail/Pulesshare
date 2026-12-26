@@ -72,7 +72,11 @@ class BluetoothTransportEngine(
     private val crypto: CryptoManager,
     private val settingsStore: SettingsDataStore
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            Log.e(TAG, "BT async error: ${t.message}", t)
+        }
+    )
     private val btAdapter: BluetoothAdapter? =
         (context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter
 

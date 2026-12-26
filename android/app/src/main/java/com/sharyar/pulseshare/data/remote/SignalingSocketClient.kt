@@ -34,7 +34,11 @@ class SignalingSocketClient(
     private val apiClient: BackendApiClient,
     private val baseUrlProvider: suspend () -> String
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            android.util.Log.e("SignalingSocketClient", "Async error: ${t.message}", t)
+        }
+    )
     private val wsClient = OkHttpClient.Builder()
         .pingInterval(25, TimeUnit.SECONDS)
         .connectTimeout(10, TimeUnit.SECONDS)

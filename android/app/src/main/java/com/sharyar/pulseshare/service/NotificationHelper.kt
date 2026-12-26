@@ -31,6 +31,7 @@ object NotificationHelper {
     private var activeRingtone: Ringtone? = null
     private var outgoingToneGen: ToneGenerator? = null
     private var outgoingToneThread: Thread? = null
+    private val ringbackLock = Any()
     @Volatile
     private var outgoingToneActive = false
     @Volatile
@@ -315,25 +316,39 @@ object NotificationHelper {
         outgoingToneActive = true
         outgoingToneThread = Thread {
             try {
-                // Use STREAM_RING / STREAM_MUSIC to avoid hardware voice DSP conflicts with WebRTC
-                val gen = runCatching { ToneGenerator(AudioManager.STREAM_RING, 50) }.getOrNull()
-                    ?: runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 50) }.getOrNull()
-                outgoingToneGen = gen
+                val gen = synchronized(ringbackLock) {
+                    if (!outgoingToneActive) null
+                    else {
+                        val g = runCatching { ToneGenerator(AudioManager.STREAM_RING, 50) }.getOrNull()
+                            ?: runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 50) }.getOrNull()
+                        outgoingToneGen = g
+                        g
+                    }
+                }
                 while (outgoingToneActive && gen != null) {
-                    runCatching { gen.startTone(ToneGenerator.TONE_SUP_RINGTONE, 1000) }
+                    synchronized(ringbackLock) {
+                        if (!outgoingToneActive || outgoingToneGen !== gen) return@synchronized
+                        runCatching { gen.startTone(ToneGenerator.TONE_SUP_RINGTONE, 1000) }
+                    }
                     for (i in 0 until 25) {
                         if (!outgoingToneActive) break
                         Thread.sleep(100)
                     }
-                    runCatching { gen.stopTone() }
+                    synchronized(ringbackLock) {
+                        if (outgoingToneGen === gen) {
+                            runCatching { gen.stopTone() }
+                        }
+                    }
                 }
             } catch (_: Throwable) {
             } finally {
-                runCatching {
-                    outgoingToneGen?.stopTone()
-                    outgoingToneGen?.release()
+                synchronized(ringbackLock) {
+                    runCatching {
+                        outgoingToneGen?.stopTone()
+                        outgoingToneGen?.release()
+                    }
+                    outgoingToneGen = null
                 }
-                outgoingToneGen = null
             }
         }.apply {
             isDaemon = true
@@ -348,11 +363,13 @@ object NotificationHelper {
         val th = outgoingToneThread
         outgoingToneThread = null
         th?.interrupt()
-        runCatching {
-            outgoingToneGen?.stopTone()
-            outgoingToneGen?.release()
+        synchronized(ringbackLock) {
+            runCatching {
+                outgoingToneGen?.stopTone()
+                outgoingToneGen?.release()
+            }
+            outgoingToneGen = null
         }
-        outgoingToneGen = null
     }
 
     fun playBusyTone(context: Context, durationMs: Long = 2500L) {

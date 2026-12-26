@@ -75,7 +75,11 @@ class HybridConnectionManager(
     private val lanEngine: LanTransportEngine,
     private val btEngine: BluetoothTransportEngine
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            android.util.Log.e("HybridConnectionManager", "Async error: ${t.message}", t)
+        }
+    )
     private val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
     private val _selfNetwork = MutableStateFlow(SelfNetworkSnapshot())

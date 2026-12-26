@@ -16,7 +16,11 @@ class PulseShareApp : Application() {
     lateinit var container: AppContainer
         private set
 
-    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val appScope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            android.util.Log.e("PulseShareApp", "Async app error: ${t.message}", t)
+        }
+    )
 
     override fun onCreate() {
         super.onCreate()

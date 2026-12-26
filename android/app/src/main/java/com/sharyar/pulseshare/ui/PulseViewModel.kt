@@ -290,20 +290,24 @@ class PulseViewModel(val container: AppContainer) : ViewModel() {
             return
         }
         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            container.webRtcEngine.startOutgoingCall(peerId, peerName, type, mediaProjIntent)
-            container.database.callLogDao().upsert(
-                CallLogEntity(
-                    callId = java.util.UUID.randomUUID().toString(),
-                    peerId = peerId,
-                    peerName = peerName,
-                    callType = type.name,
-                    isOutgoing = true,
-                    durationSec = 0,
-                    iceRoute = "WebRTC",
-                    status = "STARTED",
-                    timestampMs = System.currentTimeMillis()
+            runCatching {
+                container.webRtcEngine.startOutgoingCall(peerId, peerName, type, mediaProjIntent)
+                container.database.callLogDao().upsert(
+                    CallLogEntity(
+                        callId = java.util.UUID.randomUUID().toString(),
+                        peerId = peerId,
+                        peerName = peerName,
+                        callType = type.name,
+                        isOutgoing = true,
+                        durationSec = 0,
+                        iceRoute = "WebRTC",
+                        status = "STARTED",
+                        timestampMs = System.currentTimeMillis()
+                    )
                 )
-            )
+            }.onFailure { err ->
+                android.util.Log.e("PulseViewModel", "startCall error: ${err.message}", err)
+            }
         }
     }
 

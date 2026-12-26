@@ -107,7 +107,11 @@ class WebRtcEngine(
     private val defaultStunProvider: suspend () -> String,
     private val customTurnProvider: suspend () -> TurnSettings
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            Log.e(TAG, "WebRtcEngine async error: ${t.message}", t)
+        }
+    )
     private val signalDispatcher = java.util.concurrent.Executors.newSingleThreadExecutor()
     private var iceCheckingWatchdogJob: Job? = null
     @Volatile
@@ -233,6 +237,16 @@ class WebRtcEngine(
     private val _incomingScreenShare = MutableStateFlow<IncomingScreenShareRequest?>(null)
     val incomingScreenShare: StateFlow<IncomingScreenShareRequest?> = _incomingScreenShare
 
+    private val _hotspotRemoteBitmap = MutableStateFlow<android.graphics.Bitmap?>(null)
+    val hotspotRemoteBitmap: StateFlow<android.graphics.Bitmap?> = _hotspotRemoteBitmap
+
+    @Volatile private var hotspotMediaActive = false
+    private var hotspotAudioJob: Job? = null
+    private var hotspotAudioRecord: android.media.AudioRecord? = null
+    private var hotspotAudioTrack: android.media.AudioTrack? = null
+    private var hotspotVideoSink: org.webrtc.VideoSink? = null
+    @Volatile private var lastHotspotFrameAtMs = 0L
+
     private val _dataChannelMessages = MutableSharedFlow<Pair<String, ByteArray>>(extraBufferCapacity = 256)
     val dataChannelMessages: SharedFlow<Pair<String, ByteArray>> = _dataChannelMessages
 
@@ -321,9 +335,13 @@ class WebRtcEngine(
                 var delivered = false
                 val localPeer = lanEngine.discoveredPeers.value[targetPeerId]
                 if (localPeer != null) {
-                    delivered = kotlinx.coroutines.runBlocking {
-                        lanEngine.sendFrameToLocalPeer(localPeer, frameJson)
-                    }
+                    delivered = lanEngine.sendFrameToHost(
+                        localPeer.host,
+                        localPeer.tcpPort,
+                        frameJson,
+                        connectTimeoutMs = 900,
+                        maxAttempts = 1
+                    )
                 }
                 if (!delivered) {
                     val eps = kotlinx.coroutines.runBlocking {
@@ -333,18 +351,22 @@ class WebRtcEngine(
                         val parts = ep.split(":")
                         val host = parts[0]
                         val port = parts.getOrNull(1)?.toIntOrNull() ?: LanTransportEngine.DEFAULT_TCP_PORT
-                        if (kotlinx.coroutines.runBlocking { lanEngine.sendFrameToHost(host, port, frameJson) }) {
+                        if (lanEngine.sendFrameToHost(host, port, frameJson, connectTimeoutMs = 900, maxAttempts = 1)) {
                             delivered = true
                             break
                         }
                     }
                 }
-                if (!delivered && lanEngine.isHotspotInterfaceActive()) {
+                if (!delivered) {
                     val gw = lanEngine.getActiveGatewayIp()
                     if (gw != null) {
-                        kotlinx.coroutines.runBlocking {
-                            lanEngine.sendFrameToHost(gw, LanTransportEngine.DEFAULT_TCP_PORT, frameJson)
-                        }
+                        lanEngine.sendFrameToHost(
+                            gw,
+                            LanTransportEngine.DEFAULT_TCP_PORT,
+                            frameJson,
+                            connectTimeoutMs = 900,
+                            maxAttempts = 1
+                        )
                     }
                 }
             }
@@ -587,6 +609,7 @@ class WebRtcEngine(
                 state = CallState.CONNECTING,
                 iceRouteLabel = if (cur.callType == CallType.SCREEN_SHARE) "Approved — connecting screen..." else "Connecting media..."
             )
+            scheduleHotspotMediaFallback(cur.peerId)
             val projIntent = pendingScreenProjectionIntent
             if (cur.callType == CallType.SCREEN_SHARE && projIntent != null && peerConnection == null) {
                 pendingScreenProjectionIntent = null
@@ -639,6 +662,7 @@ class WebRtcEngine(
                 }
                 val defaultSpeaker = (latest.callType == CallType.VIDEO || latest.callType == CallType.SCREEN_SHARE)
                 _callSession.value = latest.copy(state = CallState.CONNECTING, speakerOn = defaultSpeaker)
+                scheduleHotspotMediaFallback(latest.peerId)
                 runCatching { configureAudioRouting(speakerOn = defaultSpeaker) }
 
                 val acceptType = if (latest.callType == CallType.SCREEN_SHARE) "screen_share_accept" else "call_accept"
@@ -746,6 +770,7 @@ class WebRtcEngine(
                 cameraEnabled = true,
                 speakerOn = true
             )
+            if (hotspotMediaActive) attachHotspotVideoSink(cur.peerId, screenTrack)
         }
     }
 
@@ -790,6 +815,7 @@ class WebRtcEngine(
                     }
                 }
                 _callSession.value = cur.copy(callType = CallType.VIDEO, isScreenSharing = false, cameraEnabled = true)
+                if (hotspotMediaActive) attachHotspotVideoSink(cur.peerId, camTrack)
             } else {
                 runCatching { localVideoTrack?.setEnabled(false) }
                 _callSession.value = cur.copy(callType = CallType.AUDIO, isScreenSharing = false, cameraEnabled = false)
@@ -1078,7 +1104,7 @@ class WebRtcEngine(
             continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_CONTINUALLY
         }
         var sessionRef: PeerSession? = null
-        val pc = factory.createPeerConnection(rtcConfig, object : PeerConnection.Observer {
+        val pc = runCatching { factory.createPeerConnection(rtcConfig, object : PeerConnection.Observer {
             override fun onIceCandidate(c: IceCandidate) {
                 sendHybridSignal(
                     "rtc_ice_candidate",
@@ -1110,7 +1136,7 @@ class WebRtcEngine(
             override fun onAddStream(s: MediaStream?) {}
             override fun onRemoveStream(s: MediaStream?) {}
             override fun onRenegotiationNeeded() {}
-        }) ?: return null
+        }) }.getOrNull() ?: return null
         val sess = PeerSession(peerId = peerId, pc = pc)
         sessionRef = sess
         dataSessions[peerId] = sess
@@ -1257,7 +1283,7 @@ class WebRtcEngine(
             // Standard Google/Cloudflare STUN
         }
 
-        if (!isLocalDirect || signaling.connected.value) {
+        if (signaling.connected.value) {
             val stunList = listOf(
                 defaultStunProvider(),
                 "stun:stun.l.google.com:19302",
@@ -1274,11 +1300,12 @@ class WebRtcEngine(
             tcpCandidatePolicy = PeerConnection.TcpCandidatePolicy.ENABLED
             bundlePolicy = PeerConnection.BundlePolicy.MAXBUNDLE
             rtcpMuxPolicy = PeerConnection.RtcpMuxPolicy.REQUIRE
-            iceCandidatePoolSize = if (isLocalDirect) 2 else 4
+            iceCandidatePoolSize = 0
             continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_CONTINUALLY
         }
 
-        val pc = factory.createPeerConnection(rtcConfig, object : PeerConnection.Observer {
+        var sessionRef: PeerSession? = null
+        val pc = runCatching { factory.createPeerConnection(rtcConfig, object : PeerConnection.Observer {
             override fun onIceCandidate(candidate: IceCandidate) {
                 runCatching {
                     sendHybridSignal(
@@ -1314,14 +1341,7 @@ class WebRtcEngine(
                         PeerConnection.IceConnectionState.CHECKING -> {
                             if (!dataOnly) {
                                 _callSession.value = _callSession.value.copy(iceRouteLabel = "Negotiating ICE...")
-                                iceCheckingWatchdogJob?.cancel()
-                                iceCheckingWatchdogJob = scope.launch {
-                                    delay(4500L)
-                                    val cur = _callSession.value
-                                    if (cur.state == CallState.CONNECTING) {
-                                        runCatching { peerConnection?.restartIce() }
-                                    }
-                                }
+                                scheduleHotspotMediaFallback(peerId)
                             }
                         }
 
@@ -1417,7 +1437,7 @@ class WebRtcEngine(
             }
             override fun onRemoveStream(s: MediaStream?) {}
             override fun onRenegotiationNeeded() {}
-        }) ?: return
+        }) }.getOrNull() ?: return
 
         peerConnection = pc
 
@@ -1748,6 +1768,7 @@ class WebRtcEngine(
                 )
             }
         }
+        if (hotspotMediaActive) return
         statsJob = scope.launch {
             while (_callSession.value.state == CallState.CONNECTED) {
                 runCatching {
@@ -1846,7 +1867,9 @@ class WebRtcEngine(
 
         timerJob?.cancel()
         statsJob?.cancel()
+        iceCheckingWatchdogJob?.cancel()
         disconnectWatchdogJob?.cancel()
+        stopHotspotDirectMediaBridge()
         ringingTimeoutJob?.cancel()
         ringingTimeoutJob = null
         dataChannelHeartbeatJob?.cancel()
@@ -1886,17 +1909,19 @@ class WebRtcEngine(
         synchronized(pendingRemoteIceCandidates) { pendingRemoteIceCandidates.clear() }
 
         cleanupJob = scope.launch(Dispatchers.IO) {
-            if (notifyRemote && cur.peerId.isNotBlank()) {
-                val endType = if (cur.isScreenSharing) "screen_share_revoke" else "call_hangup"
-                sendHybridSignal(endType, cur.peerId, JSONObject().put("callId", cur.callId))
-            }
-            runCatching { prevCap?.stopCapture() }
-            runCatching { prevCap?.dispose() }
-            runCatching { prevDc?.close() }
-            runCatching { prevPc?.close() }
-            runCatching { prevSth?.dispose() }
-            if (cur.peerId.isNotBlank()) {
-                connectionManager.updateWebRtcRoute(cur.peerId, null, null)
+            runCatching {
+                if (notifyRemote && cur.peerId.isNotBlank()) {
+                    val endType = if (cur.isScreenSharing) "screen_share_revoke" else "call_hangup"
+                    sendHybridSignal(endType, cur.peerId, JSONObject().put("callId", cur.callId))
+                }
+                runCatching { prevCap?.stopCapture() }
+                runCatching { prevCap?.dispose() }
+                runCatching { prevDc?.close() }
+                runCatching { prevPc?.close() }
+                runCatching { prevSth?.dispose() }
+                if (cur.peerId.isNotBlank()) {
+                    connectionManager.updateWebRtcRoute(cur.peerId, null, null)
+                }
             }
             if (_callSession.value.state == CallState.IDLE) {
                 runCatching {
@@ -1912,6 +1937,245 @@ class WebRtcEngine(
                 }
             }
         }
+    }
+
+    private fun scheduleHotspotMediaFallback(peerId: String) {
+        if (hotspotMediaActive) return
+        if (iceCheckingWatchdogJob?.isActive == true) return
+        iceCheckingWatchdogJob = scope.launch {
+            delay(2000L)
+            if (_callSession.value.state == CallState.CONNECTING && _callSession.value.peerId == peerId && !hotspotMediaActive) {
+                runCatching { peerConnection?.restartIce() }
+            }
+            delay(1500L)
+            val cur = _callSession.value
+            val hasDirectEndpoint = runCatching {
+                kotlinx.coroutines.runBlocking { connectionManager.getPeerEndpoints(peerId).isNotEmpty() }
+            }.getOrDefault(false)
+            val isLocalOrHotspot = lanEngine.isHotspotInterfaceActive() ||
+                lanEngine.discoveredPeers.value.containsKey(peerId) ||
+                hasDirectEndpoint ||
+                !signaling.connected.value
+            if (cur.state == CallState.CONNECTING && cur.peerId == peerId && isLocalOrHotspot && !hotspotMediaActive) {
+                startHotspotDirectMediaBridge(peerId)
+                sendLanDirectFrame(peerId, JSONObject().put("type", "hs_media_ready"))
+            }
+        }
+    }
+
+    private fun sendLanDirectFrame(peerId: String, frameJson: JSONObject): Boolean {
+        val localPeer = lanEngine.discoveredPeers.value[peerId]
+        if (localPeer != null) {
+            if (lanEngine.sendFrameToHost(localPeer.host, localPeer.tcpPort, frameJson, connectTimeoutMs = 900, maxAttempts = 1)) {
+                return true
+            }
+        }
+        val knownEndpoints = runCatching {
+            kotlinx.coroutines.runBlocking { connectionManager.getPeerEndpoints(peerId) }
+        }.getOrDefault(emptyList())
+        for (ep in knownEndpoints) {
+            val parts = ep.split(":")
+            val host = parts.getOrNull(0)?.trim().orEmpty()
+            val port = parts.getOrNull(1)?.toIntOrNull() ?: LanTransportEngine.DEFAULT_TCP_PORT
+            if (host.isNotBlank() && lanEngine.sendFrameToHost(host, port, frameJson, connectTimeoutMs = 900, maxAttempts = 1)) {
+                return true
+            }
+        }
+        val gw = lanEngine.getActiveGatewayIp()
+        if (gw != null && lanEngine.sendFrameToHost(gw, LanTransportEngine.DEFAULT_TCP_PORT, frameJson, connectTimeoutMs = 900, maxAttempts = 1)) {
+            return true
+        }
+        return false
+    }
+
+    @android.annotation.SuppressLint("MissingPermission")
+    private fun startHotspotDirectMediaBridge(peerId: String) {
+        if (hotspotMediaActive) return
+        val cur = _callSession.value
+        if (cur.state != CallState.CONNECTING && cur.state != CallState.CONNECTED) return
+        hotspotMediaActive = true
+        NotificationHelper.stopCallRingtone(context)
+        _callSession.value = cur.copy(
+            state = CallState.CONNECTED,
+            iceRouteLabel = "Hotspot Direct TCP"
+        )
+        startCallTimers(peerId)
+
+        // Attach video/screen sink if this is a video or screen share call
+        localVideoTrack?.let { attachHotspotVideoSink(peerId, it) }
+
+        // Start full-duplex 16kHz PCM audio over LanTransportEngine TCP
+        hotspotAudioJob?.cancel()
+        hotspotAudioJob = scope.launch(Dispatchers.IO) {
+            val sampleRate = 16000
+            val minRec = android.media.AudioRecord.getMinBufferSize(
+                sampleRate,
+                android.media.AudioFormat.CHANNEL_IN_MONO,
+                android.media.AudioFormat.ENCODING_PCM_16BIT
+            ).coerceAtLeast(1280)
+            val minPlay = android.media.AudioTrack.getMinBufferSize(
+                sampleRate,
+                android.media.AudioFormat.CHANNEL_OUT_MONO,
+                android.media.AudioFormat.ENCODING_PCM_16BIT
+            ).coerceAtLeast(1280)
+
+            val track = runCatching {
+                android.media.AudioTrack.Builder()
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build()
+                    )
+                    .setAudioFormat(
+                        android.media.AudioFormat.Builder()
+                            .setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT)
+                            .setSampleRate(sampleRate)
+                            .setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO)
+                            .build()
+                    )
+                    .setBufferSizeInBytes(minPlay * 2)
+                    .build()
+                    .apply { play() }
+            }.getOrNull()
+            hotspotAudioTrack = track
+
+            if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                val rec = runCatching {
+                    android.media.AudioRecord(
+                        MediaRecorder.AudioSource.VOICE_COMMUNICATION,
+                        sampleRate,
+                        android.media.AudioFormat.CHANNEL_IN_MONO,
+                        android.media.AudioFormat.ENCODING_PCM_16BIT,
+                        minRec * 2
+                    ).apply { startRecording() }
+                }.getOrNull()
+                hotspotAudioRecord = rec
+                val buf = ByteArray(1280) // 40ms @ 16kHz 16-bit mono
+                while (hotspotMediaActive && rec != null) {
+                    val read = runCatching { rec.read(buf, 0, buf.size) }.getOrDefault(-1)
+                    if (read > 0 && !_callSession.value.micMuted) {
+                        val b64 = android.util.Base64.encodeToString(buf, 0, read, android.util.Base64.NO_WRAP)
+                        sendLanDirectFrame(
+                            peerId,
+                            JSONObject().put("type", "hs_audio").put("pcmB64", b64)
+                        )
+                    } else {
+                        delay(20L)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun attachHotspotVideoSink(peerId: String, track: VideoTrack) {
+        hotspotVideoSink?.let { prev -> runCatching { localVideoTrack?.removeSink(prev) } }
+        val sink = org.webrtc.VideoSink { frame ->
+            if (!hotspotMediaActive || !_callSession.value.cameraEnabled) return@VideoSink
+            val now = System.currentTimeMillis()
+            if (now - lastHotspotFrameAtMs < 66L) return@VideoSink
+            lastHotspotFrameAtMs = now
+            var i420: org.webrtc.VideoFrame.I420Buffer? = null
+            try {
+                val buf = frame.buffer.toI420()
+                if (buf != null) {
+                    i420 = buf
+                    val w = buf.width
+                    val h = buf.height
+                    val nv21 = ByteArray(w * h * 3 / 2)
+                    val yBuf = buf.dataY
+                    val uBuf = buf.dataU
+                    val vBuf = buf.dataV
+                    val yStride = buf.strideY
+                    val uStride = buf.strideU
+                    val vStride = buf.strideV
+                    for (row in 0 until h) {
+                        yBuf.position(row * yStride)
+                        yBuf.get(nv21, row * w, w)
+                    }
+                    var uvOffset = w * h
+                    val chromaH = h / 2
+                    val chromaW = w / 2
+                    for (row in 0 until chromaH) {
+                        for (col in 0 until chromaW) {
+                            nv21[uvOffset++] = vBuf.get(row * vStride + col)
+                            nv21[uvOffset++] = uBuf.get(row * uStride + col)
+                        }
+                    }
+                    val yuv = android.graphics.YuvImage(nv21, android.graphics.ImageFormat.NV21, w, h, null)
+                    val baos = java.io.ByteArrayOutputStream()
+                    yuv.compressToJpeg(android.graphics.Rect(0, 0, w, h), 58, baos)
+                    val jpgB64 = android.util.Base64.encodeToString(baos.toByteArray(), android.util.Base64.NO_WRAP)
+                    scope.launch(Dispatchers.IO) {
+                        sendLanDirectFrame(
+                            peerId,
+                            JSONObject()
+                                .put("type", "hs_video")
+                                .put("jpgB64", jpgB64)
+                                .put("rot", frame.rotation)
+                        )
+                    }
+                }
+            } catch (_: Throwable) {
+            } finally {
+                runCatching { i420?.release() }
+            }
+        }
+        hotspotVideoSink = sink
+        runCatching { track.addSink(sink) }
+    }
+
+    fun onHotspotMediaFrame(fromPeerId: String, json: JSONObject) {
+        val cur = _callSession.value
+        if (cur.peerId != fromPeerId) return
+        when (json.optString("type")) {
+            "hs_media_ready" -> {
+                if (cur.state == CallState.CONNECTING && !hotspotMediaActive) {
+                    startHotspotDirectMediaBridge(fromPeerId)
+                }
+            }
+            "hs_audio" -> {
+                if (!hotspotMediaActive) return
+                val b64 = json.optString("pcmB64")
+                if (b64.isNotBlank()) {
+                    runCatching {
+                        val bytes = android.util.Base64.decode(b64, android.util.Base64.NO_WRAP)
+                        hotspotAudioTrack?.write(bytes, 0, bytes.size)
+                    }
+                }
+            }
+            "hs_video" -> {
+                if (!hotspotMediaActive) return
+                val b64 = json.optString("jpgB64")
+                val rot = json.optInt("rot", 0)
+                if (b64.isNotBlank()) {
+                    runCatching {
+                        val bytes = android.util.Base64.decode(b64, android.util.Base64.NO_WRAP)
+                        val bmp = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return
+                        val finalBmp = if (rot != 0) {
+                            val m = android.graphics.Matrix().apply { postRotate(rot.toFloat()) }
+                            android.graphics.Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, m, true).also {
+                                if (it !== bmp) bmp.recycle()
+                            }
+                        } else bmp
+                        _hotspotRemoteBitmap.value = finalBmp
+                    }
+                }
+            }
+        }
+    }
+
+    private fun stopHotspotDirectMediaBridge() {
+        hotspotMediaActive = false
+        hotspotAudioJob?.cancel()
+        hotspotAudioJob = null
+        hotspotVideoSink?.let { sink -> runCatching { localVideoTrack?.removeSink(sink) } }
+        hotspotVideoSink = null
+        runCatching { hotspotAudioRecord?.stop(); hotspotAudioRecord?.release() }
+        hotspotAudioRecord = null
+        runCatching { hotspotAudioTrack?.stop(); hotspotAudioTrack?.release() }
+        hotspotAudioTrack = null
+        _hotspotRemoteBitmap.value = null
     }
 
     private open class SimpleSdpObserver : SdpObserver {

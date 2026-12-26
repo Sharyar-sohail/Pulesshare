@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -64,6 +65,7 @@ fun CallsScreen(
 ) {
     val context = LocalContext.current
     val session by vm.callSession.collectAsState()
+    val hotspotBitmap by vm.container.webRtcEngine.hotspotRemoteBitmap.collectAsState()
     val callLogs by vm.callLogs.collectAsState()
     val contacts by vm.contacts.collectAsState()
 
@@ -87,22 +89,8 @@ fun CallsScreen(
         pendingAction = null
     }
 
-    LaunchedEffect(session.state, session.callType) {
-        if (session.state == CallState.CONNECTING ||
-            session.state == CallState.CONNECTED ||
-            session.state == CallState.OUTGOING_CALLING ||
-            session.state == CallState.OUTGOING_RINGING
-        ) {
-            runCatching {
-                ContextCompat.startForegroundService(
-                    context,
-                    Intent(context, CallForegroundService::class.java)
-                        .putExtra("title", "${session.callType.name} Call with ${session.peerName}")
-                        .putExtra("video", session.callType == CallType.VIDEO)
-                        .putExtra("screenShare", session.isScreenSharing)
-                )
-            }
-        } else if (session.state == CallState.IDLE) {
+    LaunchedEffect(session.state) {
+        if (session.state == CallState.IDLE) {
             runCatching { context.stopService(Intent(context, CallForegroundService::class.java)) }
         }
     }
@@ -147,6 +135,14 @@ fun CallsScreen(
                         }
                     }
                 )
+                hotspotBitmap?.let { bmp ->
+                    androidx.compose.foundation.Image(
+                        bitmap = bmp.asImageBitmap(),
+                        contentDescription = "Remote Video",
+                        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
                 if (session.state != CallState.CONNECTED) {
                     val pulseAnim = rememberInfiniteTransition(label = "videoConnPulse")
                     val ringScale by pulseAnim.animateFloat(
@@ -175,42 +171,51 @@ fun CallsScreen(
                     }
                 }
             } else if (session.callType == CallType.SCREEN_SHARE && session.isScreenSharing) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Box(
+                if (hotspotBitmap != null) {
+                    androidx.compose.foundation.Image(
+                        bitmap = hotspotBitmap!!.asImageBitmap(),
+                        contentDescription = "Screen Share",
+                        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Column(
                         modifier = Modifier
-                            .size(96.dp)
-                            .clip(CircleShape)
-                            .background(Color(0x2600F2FE))
-                            .border(2.dp, Color(0x6600F2FE), CircleShape),
-                        contentAlignment = Alignment.Center
+                            .fillMaxSize()
+                            .padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
                     ) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ScreenShare,
-                            contentDescription = null,
-                            tint = NeonCyan,
-                            modifier = Modifier.size(52.dp)
+                        Box(
+                            modifier = Modifier
+                                .size(96.dp)
+                                .clip(CircleShape)
+                                .background(Color(0x2600F2FE))
+                                .border(2.dp, Color(0x6600F2FE), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ScreenShare,
+                                contentDescription = null,
+                                tint = NeonCyan,
+                                modifier = Modifier.size(52.dp)
+                            )
+                        }
+                        Spacer(Modifier.height(16.dp))
+                        Text(
+                            "Broadcasting Screen to ${session.peerName}",
+                            color = Color.White,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "Your phone screen is transmitting in real-time. You can minimize this window to show your apps.",
+                            color = Color(0xFF94A3B8),
+                            style = MaterialTheme.typography.bodyMedium,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
                         )
                     }
-                    Spacer(Modifier.height(16.dp))
-                    Text(
-                        "Broadcasting Screen to ${session.peerName}",
-                        color = Color.White,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        "Your phone screen is transmitting in real-time. You can minimize this window to show your apps.",
-                        color = Color(0xFF94A3B8),
-                        style = MaterialTheme.typography.bodyMedium,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                    )
                 }
             } else {
                 // Audio call representation with animated pulsing sonar rings
@@ -700,7 +705,7 @@ fun LiveLocationScreen(
         )
 
         val focusPoint = friendLiveLoc?.let { it.latitude to it.longitude }
-            ?: (if (hasValidCoords) (effectiveLat!! to effectiveLon!!) else null)
+            ?: (if (hasValidCoords) ((effectiveLat ?: 0.0) to (effectiveLon ?: 0.0)) else null)
             ?: peerLocations.values.firstOrNull { it.active }?.let { it.latitude to it.longitude }
             ?: myLastLoc
             ?: vm.container.locationManager.getBestLastKnownLocation()?.let { it.latitude to it.longitude }
@@ -848,7 +853,7 @@ fun LiveLocationScreen(
 
                     if (hasValidCoords) {
                         Text(
-                            "Latitude: ${"%.6f".format(effectiveLat!!)}\nLongitude: ${"%.6f".format(effectiveLon!!)}",
+                            "Latitude: ${"%.6f".format(effectiveLat ?: 0.0)}\nLongitude: ${"%.6f".format(effectiveLon ?: 0.0)}",
                             style = MaterialTheme.typography.bodyMedium
                         )
                     } else {
@@ -862,7 +867,9 @@ fun LiveLocationScreen(
                         if (hasValidCoords) {
                             Button(
                                 onClick = {
-                                    val geoUri = Uri.parse("geo:${effectiveLat!!},${effectiveLon!!}?q=${effectiveLat},${effectiveLon}(${viewingFriend.displayName})")
+                                    val lat = effectiveLat ?: 0.0
+                                    val lon = effectiveLon ?: 0.0
+                                    val geoUri = Uri.parse("geo:$lat,$lon?q=$lat,$lon(${viewingFriend.displayName})")
                                     val intent = Intent(Intent.ACTION_VIEW, geoUri)
                                     runCatching { context.startActivity(intent) }.onFailure {
                                         vm.postBanner("No maps app installed.")

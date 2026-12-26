@@ -34,7 +34,11 @@ import java.util.concurrent.atomic.AtomicInteger
 class WanRelaySocketClient(
     private val crypto: CryptoManager
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            Log.e(TAG, "WanRelay async error: ${t.message}", t)
+        }
+    )
     private val client = OkHttpClient.Builder()
         .connectTimeout(12, TimeUnit.SECONDS)
         .readTimeout(0, TimeUnit.MILLISECONDS)

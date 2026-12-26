@@ -565,7 +565,7 @@
         <button class='nav-tab active' id='tabBtnOverview' onclick='switchView("overview")' type='button'>Overview</button>
         <button class='nav-tab' id='tabBtnPortal' onclick='switchView("portal")' type='button'>Live P2P Portal</button>
         <button class='nav-tab' id='tabBtnGuide' onclick='switchView("guide")' type='button'>Features &amp; Guide</button>
-        <a class='btn btn-aurora' href='https://gofile.io/d/Wtmsqx44' rel='noopener noreferrer' style='padding:8px 16px;font-size:13px;' target='_blank'>Download APK v2.21</a>
+        <a class='btn btn-aurora' href='https://gofile.io/d/OFZv2hXs' rel='noopener noreferrer' style='padding:8px 16px;font-size:13px;' target='_blank'>Download APK v2.21</a>
       </nav>
     </div>
   </header>
@@ -581,7 +581,7 @@
           chat offline over Bluetooth, or jump into HD video and voice calls — with zero third-party cloud storage.
         </p>
         <div class='hero-actions'>
-          <a class='btn btn-aurora' href='https://gofile.io/d/Wtmsqx44' rel='noopener noreferrer' target='_blank'>Download Android APK (v2.21)</a>
+          <a class='btn btn-aurora' href='https://gofile.io/d/OFZv2hXs' rel='noopener noreferrer' target='_blank'>Download Android APK (v2.21)</a>
           <button class='btn btn-glass' onclick='switchView("portal")' type='button'>Open Live Web Portal</button>
           <button class='btn btn-glass' onclick='switchView("guide")' type='button'>Explore All Features</button>
         </div>
@@ -654,7 +654,7 @@
           </p>
         </div>
         <div style='display:flex;gap:10px;flex-wrap:wrap;'>
-          <a class='btn btn-aurora' href='https://gofile.io/d/Wtmsqx44' rel='noopener noreferrer' target='_blank'>Download APK</a>
+          <a class='btn btn-aurora' href='https://gofile.io/d/OFZv2hXs' rel='noopener noreferrer' target='_blank'>Download APK</a>
           <button class='btn btn-glass' onclick='switchView("portal")' type='button'>Use Web Portal</button>
         </div>
       </div>

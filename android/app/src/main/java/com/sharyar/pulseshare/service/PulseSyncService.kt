@@ -27,7 +27,11 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 
 class PulseSyncService : Service() {
-    private val serviceScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
+    private val serviceScope = kotlinx.coroutines.CoroutineScope(
+        kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            android.util.Log.e("PulseSyncService", "Service async error: ${t.message}", t)
+        }
+    )
     private var heartbeatJob: kotlinx.coroutines.Job? = null
 
     override fun onCreate() {

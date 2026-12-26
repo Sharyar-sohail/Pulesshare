@@ -80,7 +80,11 @@ class PulseRepository(
     private val tempVideoManager: TempVideoChannelManager,
     private val hotspotApkServer: com.sharyar.pulseshare.hotspot.HotspotApkServer? = null
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            android.util.Log.e("PulseRepository", "Repository async error: ${t.message}", t)
+        }
+    )
 
     private val seenEnvelopeIds = java.util.Collections.synchronizedSet(LinkedHashSet<String>())
 
@@ -3510,6 +3514,10 @@ class PulseRepository(
                             }
                         }
                         if (msgId.isNotBlank()) db.messageDao().updateStatus(msgId, status)
+                    }
+
+                    "hs_media_ready", "hs_audio", "hs_video" -> {
+                        webRtcEngine.onHotspotMediaFrame(ev.fromPeerId, j)
                     }
 
                     "call_invite", "screen_share_invite", "call_accept", "screen_share_accept", "call_ringing",

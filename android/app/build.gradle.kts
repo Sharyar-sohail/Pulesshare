@@ -23,8 +23,8 @@ android {
         applicationId = "com.sharyar.pulseshare"
         minSdk = 24
         targetSdk = 35
-        versionCode = 43
-        versionName = "2.21.0-AURORA-FINAL"
+        versionCode = 46
+        versionName = "2.24.0-AURORA-FINAL"
 
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a")

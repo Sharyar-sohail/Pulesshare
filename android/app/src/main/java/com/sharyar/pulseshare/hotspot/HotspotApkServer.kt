@@ -54,7 +54,11 @@ class HotspotApkServer(
     private val lanEngine: LanTransportEngine
 ) {
     var webPortalListener: WebPortalListener? = null
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            android.util.Log.e("HotspotApkServer", "Server async error: ${t.message}", t)
+        }
+    )
     private var server: ApkHttpServer? = null
     private var activeServerPort: Int = 8080
     private val sharedFiles = ConcurrentHashMap<String, Triple<File, String, String>>()

@@ -16,7 +16,11 @@ class NotificationActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val app = context.applicationContext as? PulseShareApp ?: return
         val pending = goAsync()
-        val scope = CoroutineScope(Dispatchers.IO)
+        val scope = CoroutineScope(
+            kotlinx.coroutines.SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+                android.util.Log.e("NotificationAction", "Receiver async error: ${t.message}", t)
+            }
+        )
 
         when (intent.action) {
             ACTION_REPLY_MESSAGE -> {

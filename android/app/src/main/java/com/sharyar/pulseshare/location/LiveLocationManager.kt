@@ -25,7 +25,11 @@ class LiveLocationManager(
     private val lanEngine: LanTransportEngine,
     private val btEngine: BluetoothTransportEngine
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.Main + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            android.util.Log.e("LiveLocationManager", "Location async error: ${t.message}", t)
+        }
+    )
     private val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
 
     private val _sharingWithPeerId = MutableStateFlow<String?>(null)

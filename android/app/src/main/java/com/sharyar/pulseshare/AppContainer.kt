@@ -24,7 +24,11 @@ import kotlinx.coroutines.launch
 
 class AppContainer(context: Context) {
     val appContext: Context = context.applicationContext
-    private val initScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val initScope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + kotlinx.coroutines.CoroutineExceptionHandler { _, t ->
+            android.util.Log.e("AppContainer", "Async init error: ${t.message}", t)
+        }
+    )
 
     @Volatile
     private var cachedProfile: Triple<String, String, String> = Triple("", "", "")
